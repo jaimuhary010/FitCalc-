@@ -140,3 +140,24 @@ button{font-family:inherit;cursor:pointer;border:0;background:none}
   .d1,.d2,.r2{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+.logo{
+  white-space:nowrap;
+  font-size:22px;
+}
+
+.cta-nav{
+  white-space:nowrap;
+}
+
+@media(max-width:600px){
+  .nav{
+    gap:10px;
+  }
+  .logo{
+    font-size:20px;
+  }
+  .cta-nav{
+    padding:9px 14px;
+    font-size:13px;
+  }
+}
