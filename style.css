@@ -74,10 +74,10 @@ button{font-family:inherit;cursor:pointer;border:0;background:none}
 /* about */
 .about{position:relative;background:#f7f9ff;padding:90px 0 120px}
 .about-inner{display:flex;align-items:center;gap:60px}
-.about-art{flex:0 0 36%;margin-left:3%}
+.about-art{flex:0 0 26%;margin-left:3%}
 .about-art img{
   width:100%;
-  max-width:320px;
+  max-width:220px;
   aspect-ratio:1/1;
   object-fit:cover;
   border-radius:50%;
