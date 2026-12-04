@@ -10,13 +10,13 @@
 <meta property="og:site_name" content="Fit Calculator">
 <meta property="og:title" content="Daily Calorie Calculator – Estimate Your Daily Calorie Needs | Fit Calculator">
 <meta property="og:description" content="Estimate your BMR, TDEE and daily calorie target for your goal. Free, simple and private.">
-<meta property="og:url" content="https://fitcalculator.site/calorie-calculator.html">
+<meta property="og:url" content="https://fitcalculator.site/calorie.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="bmi-calculatot.css">
-<link rel="stylesheet" href="bmr-calculator.css">
-<link rel="stylesheet" href="calorie-calculator.css">
+<link rel="stylesheet" href="bmi.css">
+<link rel="stylesheet" href="bmr.css">
+<link rel="stylesheet" href="calorie.css">
 </head>
 <body>
 
@@ -139,30 +139,56 @@
   <div class="container"><p class="note"><strong>Important:</strong> Calorie needs vary between individuals and real-world results may differ. This adult calculator is not for children, teenagers, pregnancy or breastfeeding. Please speak to a doctor or registered dietitian before making major changes to your diet, especially if you have a medical condition.</p></div>
 </section>
 
+<section class="info-sec guide" id="guide">
+  <div class="container">
+    <h2 class="title">Measurement Guide</h2>
+    <p class="sub">How to take and enter your measurements for the most useful estimate.</p>
+    <div class="info-grid">
+      <div class="info c-yellow"><span class="ic i-yellow">⚖️</span><h3>How to Measure Your Weight</h3>
+        <ul><li>Use a reliable digital weighing scale.</li><li>Stand on a flat, hard surface.</li><li>Weigh at a consistent time of day.</li><li>Enter it in kg or lbs. Use the <strong>kg / lbs</strong> switch above the weight box to change unit.</li></ul></div>
+      <div class="info c-blue"><span class="ic i-blue">📏</span><h3>How to Measure Your Height</h3>
+        <ul><li>Stand straight against a flat wall.</li><li>Keep your feet flat on the floor.</li><li>Look straight ahead.</li><li>Measure from the floor to the top of your head, then enter cm or use the <strong>ft / in</strong> switch.</li></ul></div>
+      <div class="info c-purple"><span class="ic i-purple">🎂</span><h3>How to Enter Your Age</h3>
+        <ul><li>Enter your current age in completed years.</li><li>This calculator is intended for adults aged 18 and above.</li></ul></div>
+      <div class="info c-green wide"><span class="ic i-green">🏃</span><h3>How to Select Your Activity Level</h3>
+        <p>Choose the level that best represents your usual overall routine, not one unusually active day.</p>
+        <ul class="cols"><li><b>Sedentary:</b> mostly sitting, little or no planned exercise.</li><li><b>Lightly Active:</b> light exercise or sports around 1–3 days per week.</li><li><b>Moderately Active:</b> moderate exercise around 3–5 days per week.</li><li><b>Very Active:</b> hard exercise around 6–7 days per week.</li><li><b>Extra Active:</b> very demanding physical activity, intensive training or physically demanding work.</li></ul></div>
+      <div class="info c-pink wide"><span class="ic i-pink">🎯</span><h3>How to Select Your Fitness Goal</h3>
+        <ul class="cols"><li><b>Maintain Weight:</b> estimates calories for keeping your current body weight.</li><li><b>Weight Loss:</b> estimates a modest calorie deficit from maintenance calories.</li><li><b>Weight Gain:</b> estimates a modest calorie surplus above maintenance calories.</li></ul></div>
+    </div>
+  </div>
+</section>
+
 <article class="article">
   <div class="container narrow">
     <h2>Daily Calorie Calculator: A Simple Guide to Your Daily Calorie Needs</h2>
 
     <h3>What Is a Daily Calorie Calculator?</h3>
-    <p>A Daily Calorie Calculator estimates how much energy your body uses in a day. That figure helps you understand your Daily Calorie Needs and how eating more or less than that amount may affect your weight over time. It is a planning tool, not a prescription.</p>
+    <p>A Daily Calorie Calculator is an online tool that estimates how much energy your body uses in a typical day. You enter a few personal details, such as age, height, weight, the male or female equation and your activity level, and the calculator turns them into an estimate of your Daily Calorie Needs. It gives you a practical starting point for planning meals, not an exact prescription.</p>
 
     <h3>How Does a Calorie Calculator Work?</h3>
-    <p>A Calorie Calculator starts with your age, sex, height and weight to estimate the energy you burn at rest. It then multiplies that number by an activity factor to estimate your total daily burn. Finally, it adjusts the result up or down depending on whether your goal is to maintain, lose or gain weight.</p>
+    <p>A Calorie Calculator works in steps. First it estimates your resting energy use from your age, height, weight and the equation you select. Then it multiplies that figure by an activity factor that reflects how much you move during the week. Finally, depending on your goal, it adjusts the result up or down to suggest a starting Daily Calorie Intake. Because only a few inputs are used, the output is always an estimate.</p>
 
-    <h3>What Is BMR?</h3>
-    <p>Basal Metabolic Rate is the energy your body needs at complete rest for breathing, circulation and cell repair. Our BMR Calculator step uses the Mifflin-St Jeor equation: 10 × weight in kg, plus 6.25 × height in cm, minus 5 × age, then plus 5 for the male equation or minus 161 for the female equation.</p>
+    <h3>What Is Basal Metabolic Rate (BMR)?</h3>
+    <p>Basal Metabolic Rate is the energy your body needs at complete rest to keep you alive, covering breathing, circulation, temperature control and cell repair. This BMR Calculator uses the Mifflin-St Jeor equation: ten times your weight in kilograms, plus 6.25 times your height in centimetres, minus five times your age. The male equation then adds 5, while the female equation subtracts 161. It is widely used for healthy adults, but it remains an estimate.</p>
 
-    <h3>What Is TDEE?</h3>
-    <p>Total Daily Energy Expenditure is your BMR plus the energy used for movement, exercise and digesting food. A TDEE Calculator multiplies BMR by an activity factor, which gives a realistic estimate of the Calories Per Day needed to keep your weight steady.</p>
-
-    <h3>How Does Activity Level Affect Calorie Needs?</h3>
-    <p>The more you move, the more energy you use. Factors range from 1.2 for a mostly sedentary routine to 1.9 for very hard training or a physically demanding job. Choosing the level that honestly matches your week gives a more useful estimate than picking an optimistic one.</p>
+    <h3>What Is Total Daily Energy Expenditure (TDEE)?</h3>
+    <p>Total Daily Energy Expenditure, or TDEE, is the estimated number of calories you burn in a full day, including resting needs, everyday movement, exercise and digestion. A TDEE Calculator finds it by multiplying your BMR by an activity multiplier of 1.2, 1.375, 1.55, 1.725 or 1.9. The result is often called your maintenance calories, meaning the amount that would roughly keep your weight steady.</p>
 
     <h3>How Many Calories Do You Need Per Day?</h3>
-    <p>There is no single answer. A Calorie Intake Calculator can give a starting figure, such as maintenance calories, a modest deficit for weight loss or a small surplus for weight gain. These are approximate starting points that you can adjust by watching your progress over several weeks.</p>
+    <p>There is no single number of Calories Per Day that suits everyone. Needs depend on body size, age, sex, muscle mass, daily routine and health, so two adults of the same weight can have quite different requirements. That is why a personalised estimate is more useful than a generic figure, and why it should be treated as a starting point that you refine by watching how your body responds over several weeks.</p>
+
+    <h3>How Does Activity Level Affect Calorie Needs?</h3>
+    <p>Your activity level has a large effect on the result. Sedentary means mostly sitting with little planned exercise. Lightly Active means light exercise on one to three days a week, and Moderately Active means moderate exercise on three to five days. Very Active covers hard exercise on six or seven days, while Extra Active is for very demanding training or physical work. Choose the level that reflects your usual week, because overestimating it inflates your calorie estimate.</p>
+
+    <h3>Calories for Weight Loss, Maintenance, and Weight Gain</h3>
+    <p>Maintenance calories are roughly equal to your TDEE. Calories for Weight Loss are usually planned by eating moderately below maintenance, and this calculator uses 500 kcal per day as an approximate starting deficit. Weight gain uses a modest surplus of 300 kcal per day. These are estimates, not guaranteed outcomes, and no specific amount of weight change is promised. Very low targets can be unsafe, so if an estimate falls below conservative thresholds, the tool shows a warning and recommends professional review.</p>
 
     <h3>Why Are Calorie Estimates Different for Everyone?</h3>
-    <p>Muscle mass, genetics, hormones, sleep, medications, health conditions and everyday movement all influence energy use, and formulas only use a few inputs. That is why two people with similar numbers can burn different amounts. If your needs are unclear, a healthcare professional or registered dietitian can help.</p>
+    <p>Calorie estimates differ because bodies differ. Muscle uses more energy than fat, so body composition matters. Age, genetics, hormones, sleep, stress, medications and everyday movement outside workouts also play a part. Formulas can only account for a few of these factors, so your real needs may be higher or lower than the estimate by a meaningful margin.</p>
+
+    <h3>How Can You Use Your Calorie Results?</h3>
+    <p>Treat your BMR as a reminder of what your body needs at rest, your TDEE as an estimate of maintenance, and the goal-based figure as a cautious starting point. Follow it consistently for a few weeks, track how you feel and how your weight trends, and adjust gradually. This adult Calorie Intake Calculator is not intended for anyone under 18, or for pregnancy or breastfeeding. If you have a medical condition or special nutritional needs, please seek advice from a doctor or registered dietitian.</p>
   </div>
 </article>
 
@@ -185,7 +211,6 @@
   </div>
 </section>
 </main>
-
 <footer class="footer">
   <div class="container fgrid">
     <div class="fbrand">
@@ -208,7 +233,6 @@
 </footer>
 
 <script src="script.js"></script>
-<script src="calorie-calculator.js"></script>
+<script src="calorie.js"></script>
 </body>
 </html>
-          
