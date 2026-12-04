@@ -1,0 +1,35 @@
+/* Calorie page only – builds on style.css, bmi.css and bmr.css */
+.intro{font-size:12px;line-height:1.8;color:#333;background:#fffaf0;border-radius:12px;padding:16px 20px;margin-bottom:24px;box-shadow:0 8px 20px rgba(30,40,90,.06)}
+.opts{display:grid;gap:8px}
+.opt input{position:absolute;opacity:0}
+.opt span{display:block;padding:11px 14px;border:1.5px solid #e3e7f1;border-radius:10px;cursor:pointer;transition:all .2s}
+.opt b{display:block;font-size:12.5px;font-weight:600}
+.opt em{display:block;font-style:normal;font-size:11px;color:#666;margin-top:1px}
+.opt:hover span{border-color:#2fb863}
+.opt input:checked+span{background:#eefaf4;border-color:#2fb863;box-shadow:0 0 0 3px rgba(47,184,99,.12)}
+.opt input:focus-visible+span{outline:2px solid #2fb863;outline-offset:2px}
+.opt span.press{transform:scale(.98)}
+.field.bad .opt span{border-color:#f23a12}
+.msg{font-size:13px;line-height:1.7}.msg.warn{color:#b52a0a;font-weight:500}
+.notice{border-top:4px solid #f2a900;background:#fffaf0}
+.rcard.main.flag{border-top-color:#f2a900;background:#fffaf0}
+.rcard .num.sm{font-size:26px;margin:2px 0 0}
+.small-note{font-size:11px;color:#555;margin-top:10px}
+.two2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:0}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.stats div{background:#fff;border-radius:10px;padding:12px 14px;box-shadow:0 6px 16px rgba(30,40,90,.06);min-width:0}
+.stats .wide{grid-column:1/-1}
+.stats small{display:block;font-size:10px;color:#666;margin-bottom:3px}
+.stats b{font-size:12.5px;font-weight:600;word-break:break-word}
+.out{text-align:left}
+.out .explain{background:#fff;padding:14px 16px;margin:0 0 14px}
+.macros{background:#fff;border-radius:12px;padding:18px;margin-bottom:14px;box-shadow:0 8px 20px rgba(30,40,90,.07)}
+.macros h3{font-size:14px;font-weight:600;margin-bottom:12px}
+.mseg{display:grid;grid-template-columns:repeat(3,1fr);width:100%;margin-bottom:14px}
+.mseg button{padding:8px 4px;font-size:10.5px}
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:10px}
+.mgrid div{border-radius:10px;padding:12px 8px;text-align:center;animation:reveal .4s ease both}
+.mgrid b{display:block;font-size:20px}
+.mgrid small{display:block;font-size:10px;color:#444;margin-top:2px}
+.m1{background:#fff1f6}.m2{background:#fffaf0}.m3{background:#eef5ff}
+@media(max-width:700px){.two2{grid-template-columns:1fr}.mgrid b{font-size:17px}}
