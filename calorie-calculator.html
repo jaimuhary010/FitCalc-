@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Calorie Calculator – Estimate Your Daily Calorie Needs | Fit Calculator</title>
+<meta name="description" content="Use the free Fit Calculator Daily Calorie Calculator to estimate your BMR, TDEE and calories per day for maintaining, losing or gaining weight, with optional macro estimates. For adults 18+.">
+<link rel="canonical" href="https://fitcalculator.site/calorie.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fit Calculator">
+<meta property="og:title" content="Daily Calorie Calculator – Estimate Your Daily Calorie Needs | Fit Calculator">
+<meta property="og:description" content="Estimate your BMR, TDEE and daily calorie target for your goal. Free, simple and private.">
+<meta property="og:url" content="https://fitcalculator.site/calorie-calculator.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="bmi-calculatot.css">
+<link rel="stylesheet" href="bmr-calculator.css">
+<link rel="stylesheet" href="calorie-calculator.css">
+</head>
+<body>
+
+<header class="hero page-hero" id="home">
+  <nav class="nav container">
+    <a href="index.html#home" class="logo"><span>F</span>it Calculator</a>
+    <button class="menu-btn" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
+    <ul class="links">
+      <li><a href="index.html#home">Home</a></li>
+      <li><a href="index.html#tools">Tools</a></li>
+      <li><a href="index.html#about">About Us</a></li>
+      <li><a href="index.html#faq">FAQ</a></li>
+    </ul>
+    <a href="index.html#tools" class="btn btn-sm cta-nav">Get Started</a>
+  </nav>
+  <div class="container page-title">
+    <h1>Free Daily Calorie Calculator</h1>
+    <p>Estimate how many calories you burn each day and get an approximate starting calorie target for your goal.</p>
+  </div>
+</header>
+
+<main>
+<section class="calc-sec">
+  <div class="container"><p class="intro">🍎 This Daily Calorie Calculator estimates your <strong>BMR</strong> with the Mifflin-St Jeor equation, your <strong>TDEE</strong> from your activity level, and an approximate calorie target for your goal. It is for <strong>healthy adults aged 18+</strong> and not for pregnancy or breastfeeding.</p></div>
+  <div class="container calc">
+    <form class="calc-form" id="cForm" novalidate>
+      <fieldset class="field">
+        <legend>Gender / equation</legend>
+        <div class="pills">
+          <label><input type="radio" name="sex" value="male"><span>Male</span></label>
+          <label><input type="radio" name="sex" value="female"><span>Female</span></label>
+        </div>
+        <span class="hint">The selected equation uses a sex-specific coefficient (+5 or −161). It is an estimate and may not suit everyone.</span>
+        <span class="err" id="e-sex"></span>
+      </fieldset>
+
+      <div class="field"><label for="age">Age <small>(years, adults 18+)</small></label>
+        <input type="number" id="age" inputmode="numeric" placeholder="e.g. 30"><span class="err" id="e-age"></span></div>
+
+      <div class="field">
+        <label for="wt">Weight</label>
+        <div class="seg sm" data-for="w"><button type="button" class="on" data-u="kg" aria-pressed="true">kg</button><button type="button" data-u="lb" aria-pressed="false">lbs</button></div>
+        <input type="number" id="wt" inputmode="decimal" step="any" placeholder="e.g. 75">
+        <span class="err" id="e-wt"></span>
+      </div>
+
+      <div class="field">
+        <label for="cm">Height</label>
+        <div class="seg sm" data-for="h"><button type="button" class="on" data-u="cm" aria-pressed="true">cm</button><button type="button" data-u="ftin" aria-pressed="false">ft / in</button></div>
+        <div id="hCm"><input type="number" id="cm" inputmode="decimal" step="0.1" placeholder="e.g. 175"></div>
+        <div id="hFt" class="two" hidden><input type="number" id="ft" inputmode="numeric" placeholder="ft" aria-label="Feet"><input type="number" id="inch" inputmode="decimal" step="0.1" placeholder="in" aria-label="Inches"></div>
+        <span class="err" id="e-h"></span>
+      </div>
+
+      <fieldset class="field">
+        <legend>Activity level</legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="act" value="1.2"><span><b>Sedentary</b><em>Little or no exercise</em></span></label>
+          <label class="opt"><input type="radio" name="act" value="1.375"><span><b>Lightly Active</b><em>Light exercise 1–3 days per week</em></span></label>
+          <label class="opt"><input type="radio" name="act" value="1.55"><span><b>Moderately Active</b><em>Moderate exercise 3–5 days per week</em></span></label>
+          <label class="opt"><input type="radio" name="act" value="1.725"><span><b>Very Active</b><em>Hard exercise 6–7 days per week</em></span></label>
+          <label class="opt"><input type="radio" name="act" value="1.9"><span><b>Extra Active</b><em>Very hard physical activity or demanding daily training</em></span></label>
+        </div>
+        <span class="err" id="e-act"></span>
+      </fieldset>
+
+      <fieldset class="field">
+        <legend>Goal</legend>
+        <div class="pills">
+          <label><input type="radio" name="goal" value="0"><span>Maintain Weight</span></label>
+          <label><input type="radio" name="goal" value="-500"><span>Weight Loss</span></label>
+          <label><input type="radio" name="goal" value="300"><span>Weight Gain</span></label>
+        </div>
+        <span class="err" id="e-goal"></span>
+      </fieldset>
+
+      <div class="actions">
+        <button type="submit" class="btn">Calculate</button>
+        <button type="button" class="btn-ghost" id="resetBtn">Reset</button>
+      </div>
+    </form>
+
+    <div class="result" id="result" aria-live="polite">
+      <div class="empty" id="empty"><div class="big">🍽️</div><p>Fill in your details and select <strong>Calculate</strong> to see your results here.</p></div>
+      <div class="out" id="out" hidden>
+        <div class="rcard notice" id="noticeCard" hidden><p class="msg warn" id="noticeMsg"></p></div>
+        <div id="resBody">
+          <div class="rcard main" id="targetCard">
+            <p class="lbl">Approximate daily calorie target</p>
+            <div class="num" id="tNum"><span id="tVal">0</span> <small>kcal/day</small></div>
+            <p class="msg warn" id="tWarn" hidden></p>
+            <span class="chip" id="tChip"></span>
+            <p class="small-note">An approximate starting estimate, not a guaranteed result.</p>
+          </div>
+          <div class="two2">
+            <div class="rcard"><p class="lbl">Estimated BMR</p><div class="num sm"><span id="bmrV"></span> <small>kcal/day</small></div></div>
+            <div class="rcard tdee"><p class="lbl">Estimated TDEE</p><div class="num sm"><span id="tdeeV"></span> <small>kcal/day</small></div></div>
+          </div>
+          <div class="stats">
+            <div><small>Activity level</small><b id="sAct"></b></div>
+            <div><small>Fitness goal</small><b id="sGoal"></b></div>
+            <div><small>Calories to maintain weight</small><b id="sMaint"></b></div>
+            <div><small>Calories for selected goal</small><b id="sGoalCal"></b></div>
+            <div class="wide"><small>Difference from maintenance</small><b id="sDiff"></b></div>
+          </div>
+          <p class="explain" id="how"></p>
+
+          <div class="macros" id="macros">
+            <h3>Optional Macro Estimator</h3>
+            <div class="seg sm mseg" data-for="m"><button type="button" class="on" data-m="bal" aria-pressed="true">Balanced</button><button type="button" data-m="pro" aria-pressed="false">Higher Protein</button><button type="button" data-m="carb" aria-pressed="false">Higher Carb</button></div>
+            <div class="mgrid" id="mgrid"></div>
+            <p class="hint">Optional mathematical estimates (protein and carbs 4 kcal/g, fat 9 kcal/g), not an individualised nutrition prescription.</p>
+          </div>
+          <p class="hint" id="macroOff" hidden>Macro estimates are not shown because this calorie estimate needs professional review.</p>
+        </div>
+        <div class="actions"><button type="button" class="btn" id="recalc">Recalculate</button><button type="button" class="btn-ghost" id="resetBtn2">Reset</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="container"><p class="note"><strong>Important:</strong> Calorie needs vary between individuals and real-world results may differ. This adult calculator is not for children, teenagers, pregnancy or breastfeeding. Please speak to a doctor or registered dietitian before making major changes to your diet, especially if you have a medical condition.</p></div>
+</section>
+
+<article class="article">
+  <div class="container narrow">
+    <h2>Daily Calorie Calculator: A Simple Guide to Your Daily Calorie Needs</h2>
+
+    <h3>What Is a Daily Calorie Calculator?</h3>
+    <p>A Daily Calorie Calculator estimates how much energy your body uses in a day. That figure helps you understand your Daily Calorie Needs and how eating more or less than that amount may affect your weight over time. It is a planning tool, not a prescription.</p>
+
+    <h3>How Does a Calorie Calculator Work?</h3>
+    <p>A Calorie Calculator starts with your age, sex, height and weight to estimate the energy you burn at rest. It then multiplies that number by an activity factor to estimate your total daily burn. Finally, it adjusts the result up or down depending on whether your goal is to maintain, lose or gain weight.</p>
+
+    <h3>What Is BMR?</h3>
+    <p>Basal Metabolic Rate is the energy your body needs at complete rest for breathing, circulation and cell repair. Our BMR Calculator step uses the Mifflin-St Jeor equation: 10 × weight in kg, plus 6.25 × height in cm, minus 5 × age, then plus 5 for the male equation or minus 161 for the female equation.</p>
+
+    <h3>What Is TDEE?</h3>
+    <p>Total Daily Energy Expenditure is your BMR plus the energy used for movement, exercise and digesting food. A TDEE Calculator multiplies BMR by an activity factor, which gives a realistic estimate of the Calories Per Day needed to keep your weight steady.</p>
+
+    <h3>How Does Activity Level Affect Calorie Needs?</h3>
+    <p>The more you move, the more energy you use. Factors range from 1.2 for a mostly sedentary routine to 1.9 for very hard training or a physically demanding job. Choosing the level that honestly matches your week gives a more useful estimate than picking an optimistic one.</p>
+
+    <h3>How Many Calories Do You Need Per Day?</h3>
+    <p>There is no single answer. A Calorie Intake Calculator can give a starting figure, such as maintenance calories, a modest deficit for weight loss or a small surplus for weight gain. These are approximate starting points that you can adjust by watching your progress over several weeks.</p>
+
+    <h3>Why Are Calorie Estimates Different for Everyone?</h3>
+    <p>Muscle mass, genetics, hormones, sleep, medications, health conditions and everyday movement all influence energy use, and formulas only use a few inputs. That is why two people with similar numbers can burn different amounts. If your needs are unclear, a healthcare professional or registered dietitian can help.</p>
+  </div>
+</article>
+
+<section class="faq" id="faq">
+  <div class="container narrow">
+    <h2 class="title">Frequently Asked Questions</h2>
+    <p class="sub">Quick answers about calories, BMR and TDEE.</p>
+    <div class="acc">
+      <div class="item"><button class="q" aria-expanded="false">What is a Daily Calorie Calculator?<b></b></button><div class="a"><p>It is a tool that estimates your daily energy needs from your age, sex, height, weight and activity level, then suggests an approximate calorie target for your goal.</p></div></div>
+      <div class="item"><button class="q" aria-expanded="false">How many calories should I eat per day?<b></b></button><div class="a"><p>It depends on your body, activity and goals. The calculator gives a starting estimate, but there is no single number that suits everyone.</p></div></div>
+      <div class="item"><button class="q" aria-expanded="false">What is BMR?<b></b></button><div class="a"><p>BMR (Basal Metabolic Rate) is the energy your body uses at complete rest to keep you alive.</p></div></div>
+      <div class="item"><button class="q" aria-expanded="false">What is TDEE?<b></b></button><div class="a"><p>TDEE (Total Daily Energy Expenditure) is your estimated total daily calorie burn, including BMR, daily movement, exercise and digestion.</p></div></div>
+      <div class="item"><button class="q" aria-expanded="false">What is the difference between BMR and TDEE?<b></b></button><div class="a"><p>BMR covers resting calories only. TDEE is BMR multiplied by an activity factor, so it includes the calories you burn being active.</p></div></div>
+      <div class="item"><button class="q" aria-expanded="false">Does activity level affect daily calorie needs?<b></b></button><div class="a"><p>Yes. More activity means more calories burned, which is why the activity multiplier changes your TDEE.</p></div></div>
+      <div class="item"><button class="q" aria-expanded="false">How many calories are needed for weight loss?<b></b></button><div class="a"><p>Weight loss generally requires eating fewer calories than you burn. This calculator uses a modest 500 kcal/day below maintenance as a starting estimate and shows a warning instead of a target if the result is very low. Results vary, so ask a professional for personal advice.</p></div></div>
+      <div class="item"><button class="q" aria-expanded="false">Can I use this calculator to estimate calories for weight gain?<b></b></button><div class="a"><p>Yes. It adds 300 kcal/day to your maintenance estimate as an approximate starting point. Adjust gradually based on your progress.</p></div></div>
+      <div class="item"><button class="q" aria-expanded="false">How accurate is a calorie calculator?<b></b></button><div class="a"><p>It is an estimate. Real calorie needs can differ by several hundred calories because of muscle mass, genetics and activity, so treat the result as a starting point and adjust over time.</p></div></div>
+      <div class="item"><button class="q" aria-expanded="false">Can I use this calculator during pregnancy or breastfeeding?<b></b></button><div class="a"><p>No. Pregnancy and breastfeeding change energy needs, so ask your doctor or a registered dietitian. This calculator is also not for children or teenagers.</p></div></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container fgrid">
+    <div class="fbrand">
+      <a href="index.html#home" class="logo"><span>F</span>it Calculator</a>
+      <p>Simple and free fitness calculators to help you understand your health and wellness.</p>
+    </div>
+    <div><h4>Quick Links</h4><ul>
+      <li><a href="index.html#home">Home</a></li><li><a href="index.html#tools">Tools</a></li><li><a href="index.html#about">About Us</a></li><li><a href="index.html#faq">FAQ</a></li></ul></div>
+    <div><h4>Our Calculators</h4><ul>
+      <li><a href="bmi.html">BMI Calculator</a></li>
+      <li><a href="calorie.html">Daily Calorie Calculator</a></li>
+      <li><a href="bmr.html">BMR Calculator</a></li>
+      <li><a href="water-intake.html">Water Intake Estimator</a></li>
+      <li><a href="healthy-weight.html">Healthy Weight Range Estimator</a></li>
+      <li><a href="body-fat.html">Body Fat Calculator</a></li></ul></div>
+    <div><h4>Legal Links</h4><ul>
+      <li><a href="privacy-policy.html">Privacy Policy</a></li><li><a href="terms.html">Terms &amp; Conditions</a></li><li><a href="disclaimer.html">Disclaimer</a></li><li><a href="contact.html">Contact Us</a></li></ul></div>
+  </div>
+  <p class="copy">© 2026 Fit Calculator. All Rights Reserved.</p>
+</footer>
+
+<script src="script.js"></script>
+<script src="calorie-calculator.js"></script>
+</body>
+</html>
+          
